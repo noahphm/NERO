@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MY CYBER ARCHIVE</title>
+
+  <style>
+    :root {
+      --background: #fffdf5;
+      --paper: #ffffff;
+      --text: #191919;
+      --pink: #ff70b7;
+      --blue: #60d7ff;
+      --yellow: #fff16a;
+      --green: #8cffad;
+      --purple: #c9a4ff;
+      --border: #191919;
+      --shadow: 7px 7px 0 #191919;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(70, 110, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 110, 255, 0.08) 1px, transparent 1px),
+        var(--background);
+      background-size: 28px 28px;
+      font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      cursor: crosshair;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      color: #000;
+      background: var(--yellow);
+    }
+
+    /* 상단 흐르는 문구 */
+    .marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+      background: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      min-width: 200%;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* 메뉴 */
+    .navigation {
+      position: fixed;
+      top: 48px;
+      right: 20px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .navigation a,
+    .navigation button {
+      min-width: 104px;
+      padding: 9px 14px;
+      border: 2px solid var(--border);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--border);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .navigation a:hover,
+    .navigation button:hover {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+      background: var(--blue);
+    }
+
+    /* 첫 화면 */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 24px 70px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 5;
+      width: min(900px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      background: var(--green);
+      box-shadow: 4px 4px 0 var(--border);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 12vw, 150px);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -8px;
+      text-shadow:
+        5px 5px 0 var(--pink),
+        10px 10px 0 var(--blue);
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: 42px auto 0;
+      padding: 18px 22px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+      font-size: 15px;
+      line-height: 1.8;
+      transform: rotate(1deg);
+    }
+
+    .enter-button {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 13px 25px;
+      border: 2px solid var(--border);
+      background: var(--pink);
+      box-shadow: 6px 6px 0 var(--border);
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .enter-button:hover {
+      transform: translate(6px, 6px) rotate(-2deg);
+      box-shadow: none;
+    }
+
+    /* 떠다니는 장식 */
+    .floating-object {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      font-weight: 900;
+      user-select: none;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .object-one {
+      top: 20%;
+      left: 8%;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--yellow);
+      font-size: 46px;
+      transform: rotate(-12deg);
+    }
+
+    .object-two {
+      right: 7%;
+      bottom: 18%;
+      width: 140px;
+      height: 80px;
+      background: var(--purple);
+      font-size: 18px;
+      transform: rotate(8deg);
+      animation-delay: -2s;
+    }
+
+    .object-three {
+      top: 22%;
+      right: 19%;
+      width: 70px;
+      height: 140px;
+      background: var(--green);
+      writing-mode: vertical-rl;
+      letter-spacing: 4px;
+      animation-delay: -1s;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -14px;
+      }
+    }
+
+    /* 공통 섹션 */
+    .section {
+      min-height: 100vh;
+      padding: 110px max(24px, 7vw);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 42px;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .section-heading h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: 0.9;
+      letter-spacing: -5px;
+    }
+
+    .section-number {
+      margin-bottom: 15px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    /* 드래그 가능한 소개 창 */
+    .desktop-area {
+      position: relative;
+      min-height: 680px;
+    }
+
+    .window {
+      position: absolute;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .window-one {
+      top: 30px;
+      left: 4%;
+      width: min(480px, 82%);
+    }
+
+    .window-two {
+      top: 245px;
+      right: 5%;
+      width: min(420px, 78%);
+    }
+
+    .window-three {
+      top: 480px;
+      left: 23%;
+      width: min(370px, 70%);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+      background: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: move;
+      user-select: none;
+    }
+
+    .window-buttons {
+      display: flex;
+      gap: 5px;
+    }
+
+    .window-buttons span {
+      display: block;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+    }
+
+    .window-content {
+      padding: 25px;
+      line-height: 1.9;
+    }
+
+    .window-content h3 {
+      margin: 0 0 14px;
+      font-size: 25px;
+    }
+
+    .window-content p {
+      margin: 0;
+    }
+
+    .window-two .window-bar {
+      background: var(--pink);
+    }
+
+    .window-three .window-bar {
+      background: var(--green);
+    }
+
+    /* 작품 목록 */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+    }
+
+    .work-card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 370px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      text-align: left;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .work-card:nth-child(2) {
+      transform: translateY(60px) rotate(1deg);
+    }
+
+    .work-card:nth-child(3) {
+      transform: rotate(-1.5deg);
+    }
+
+    .work-card:hover {
+      z-index: 20;
+      transform: translate(7px, 7px) rotate(0);
+      box-shadow: none;
+    }
+
+    .work-image {
+      position: relative;
+      display: grid;
+      min-height: 250px;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+      font-family: Georgia, serif;
+      font-size: 72px;
+      font-weight: 900;
+    }
+
+    .work-one {
+      background:
+        radial-gradient(circle at 25% 30%, var(--pink) 0 12%, transparent 13%),
+        radial-gradient(circle at 70% 65%, var(--blue) 0 18%, transparent 19%),
+        var(--yellow);
+    }
+
+    .work-two {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          var(--green) 0 20px,
+          var(--paper) 20px 40px
+        );
+    }
+
+    .work-three {
+      background:
+        linear-gradient(125deg, transparent 35%, var(--purple) 36% 64%, transparent 65%),
+        var(--blue);
+    }
+
+    .work-info {
+      padding: 18px;
+    }
+
+    .work-info strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 19px;
+    }
+
+    .work-info span {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 비밀 버튼 */
+    .secret-zone {
+      display: flex;
+      min-height: 360px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .secret-button {
+      width: 150px;
+      height: 150px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 8px 8px 0 var(--border);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .secret-button:hover {
+      transform: rotate(12deg) scale(1.08);
+      background: var(--pink);
+    }
+
+    .secret-message {
+      display: none;
+      max-width: 520px;
+      padding: 30px;
+      border: 2px solid var(--border);
+      background: var(--green);
+      box-shadow: var(--shadow);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.6;
+      transform: rotate(-2deg);
+    }
+
+    /* 하단 */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 28px;
+      border-top: 2px solid var(--border);
+      background: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* 작품 상세 팝업 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: min(650px, 100%);
+      border: 2px solid var(--border);
+      background: var(--paper);
+      box-shadow: 12px 12px 0 var(--border);
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-bottom: 2px solid var(--border);
+      background: var(--pink);
+      font-weight: 900;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 2px solid var(--border);
+      background: var(--paper);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 30px;
+    }
+
+    .modal-content h3 {
+      margin: 0 0 18px;
+      font-family: Georgia, serif;
+      font-size: 42px;
+    }
+
+    .modal-content p {
+      line-height: 1.9;
+    }
+
+    /* 마우스 효과 */
+    .cursor-dot {
+      position: fixed;
+      z-index: 3000;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      background: var(--pink);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.15s, height 0.15s;
+    }
+
+    .click-spark {
+      position: fixed;
+      z-index: 2999;
+      pointer-events: none;
+      font-size: 20px;
+      animation: spark 0.7s ease-out forwards;
+    }
+
+    @keyframes spark {
+      from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(-50%, -120px) scale(1.6) rotate(180deg);
+      }
+    }
+
+    /* 색상 전환 */
+    body.alternate {
+      --background: #efffff;
+      --pink: #ff8d55;
+      --blue: #a2a5ff;
+      --yellow: #ffe1ef;
+      --green: #d2ff57;
+      --purple: #ffca62;
+    }
+
+    @media (max-width: 800px) {
+      h1 {
+        letter-spacing: -4px;
+      }
+
+      .navigation {
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .navigation a,
+      .navigation button {
+        min-width: 0;
+        flex: 1;
+        padding: 9px 4px;
+      }
+
+      .floating-object {
+        opacity: 0.6;
+      }
+
+      .object-one {
+        left: 2%;
+      }
+
+      .object-two {
+        right: 2%;
+      }
+
+      .object-three {
+        display: none;
+      }
+
+      .desktop-area {
+        display: flex;
+        min-height: auto;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .window,
+      .window-one,
+      .window-two,
+      .window-three {
+        position: relative;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        width: 100%;
+      }
+
+      .work-grid {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .work-card,
+      .work-card:nth-child(2),
+      .work-card:nth-child(3) {
+        width: 100%;
+        transform: none;
+      }
+
+      footer {
+        padding-bottom: 80px;
+        flex-direction: column;
+      }
+
+      .cursor-dot {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="marquee">
+    <div class="marquee-track">
+      PERSONAL ARCHIVE ★ WORKS ★ NOTES ★ STRANGE OBJECTS ★ PERSONAL ARCHIVE ★
+      WORKS ★ NOTES ★ STRANGE OBJECTS ★ PERSONAL ARCHIVE ★ WORKS ★ NOTES ★
+      STRANGE OBJECTS ★
+    </div>
+  </div>
+
+  <nav class="navigation">
+    <a href="#about">ABOUT</a>
+    <a href="#works">WORKS</a>
+    <a href="#secret">SECRET</a>
+    <button type="button" id="colorButton">COLOR</button>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="floating-object object-one">☺</div>
+      <div class="floating-object object-two">ONLINE!</div>
+      <div class="floating-object object-three">CYBER ARCHIVE</div>
+
+      <div class="hero-inner">
+        <div class="eyebrow">WELCOME TO MY PERSONAL SPACE</div>
+
+        <!-- 나중에 이름으로 변경할 부분 -->
+        <h1>MY<br>ARCHIVE</h1>
+
+        <p class="hero-description">
+          작업과 생각, 수집한 이미지와 이상한 기록이 함께 쌓이는 개인 아카이브입니다.
+          화면 속 오브젝트를 눌러보고, 창을 움직이고, 숨겨진 공간도 찾아보세요.
+        </p>
+
+        <a class="enter-button" href="#about">ENTER ARCHIVE →</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <h2>ABOUT</h2>
+        <div class="section-number">FILE 01</div>
+      </div>
+
+      <div class="desktop-area">
+        <article class="window window-one">
+          <div class="window-bar">
+            <span>PROFILE.TXT</span>
+            <div class="window-buttons">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="window-content">
+            <h3>안녕하세요.</h3>
+            <p>
+              이곳에는 나를 소개하는 글이 들어갑니다. 현재는 임시 문장으로,
+              나중에 이름과 작업 분야, 관심사를 함께 정리할 예정입니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="window window-two">
+          <div class="window-bar">
+            <span>INTERESTS.EXE</span>
+            <div class="window-buttons">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="window-content">
+            <h3>INTERESTS</h3>
+            <p>
+              SCULPTURE / INSTALLATION / DIGITAL IMAGE / MEMORY /
+              STRANGE OBJECTS / PERSONAL ARCHIVE
+            </p>
+          </div>
+        </article>
+
+        <article class="window window-three">
+          <div class="window-bar">
+            <span>NOTICE.HTML</span>
+            <div class="window-buttons">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="window-content">
+            <h3>창을 움직여 보세요!</h3>
+            <p>
+              창 위쪽의 색깔 막대를 마우스로 누른 채 끌면 위치를 바꿀 수 있습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-heading">
+        <h2>WORKS</h2>
+        <div class="section-number">FILE 02</div>
+      </div>
+
+      <div class="work-grid">
+        <button
+          class="work-card"
+          type="button"
+          data-title="WORK 01"
+          data-description="첫 번째 작품에 대한 설명이 들어갈 자리입니다. 나중에 실제 작품명, 재료, 크기, 제작연도와 작품 설명으로 변경합니다."
+        >
+          <div class="work-image work-one">01</div>
+          <div class="work-info">
+            <strong>WORK 01</strong>
+            <span>SCULPTURE / 2026</span>
+          </div>
+        </button>
+
+        <button
+          class="work-card"
+          type="button"
+          data-title="WORK 02"
+          data-description="두 번째 작품에 대한 설명이 들어갈 자리입니다. 작품 사진을 올린 뒤 이 영역을 실제 이미지로 교체할 수 있습니다."
+        >
+          <div class="work-image work-two">02</div>
+          <div class="work-info">
+            <strong>WORK 02</strong>
+            <span>INSTALLATION / 2026</span>
+          </div>
+        </button>
+
+        <button
+          class="work-card"
+          type="button"
+          data-title="WORK 03"
+          data-description="세 번째 작품에 대한 설명이 들어갈 자리입니다. 작품 카드를 누르면 지금처럼 상세 팝업이 열립니다."
+        >
+          <div class="work-image work-three">03</div>
+          <div class="work-info">
+            <strong>WORK 03</strong>
+            <span>MIXED MEDIA / 2026</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="secret">
+      <div class="section-heading">
+        <h2>SECRET</h2>
+        <div class="section-number">FILE ???</div>
+      </div>
+
+      <div class="secret-zone">
+        <button class="secret-button" type="button" id="secretButton">
+          DO NOT<br>CLICK
+        </button>
+
+        <div class="secret-message" id="secretMessage">
+          발견했습니다!<br>
+          이곳에는 나중에 숨겨진 이미지나 비밀 작품을 넣을 수 있습니다.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© MY CYBER ARCHIVE</span>
+    <span id="clock">00:00:00</span>
+    <span>BEST VIEWED WITH CURIOSITY</span>
+  </footer>
+
+  <div class="modal" id="workModal">
+    <div class="modal-window">
+      <div class="modal-bar">
+        <span>WORK INFORMATION</span>
+        <button class="modal-close" type="button" id="modalClose">×</button>
+      </div>
+
+      <div class="modal-content">
+        <h3 id="modalTitle">WORK</h3>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <script>
+    const colorButton = document.querySelector("#colorButton");
+    const secretButton = document.querySelector("#secretButton");
+    const secretMessage = document.querySelector("#secretMessage");
+    const workModal = document.querySelector("#workModal");
+    const modalTitle = document.querySelector("#modalTitle");
+    const modalDescription = document.querySelector("#modalDescription");
+    const modalClose = document.querySelector("#modalClose");
+    const cursorDot = document.querySelector("#cursorDot");
+    const clock = document.querySelector("#clock");
+
+    /* 색상 팔레트 전환 */
+    colorButton.addEventListener("click", () => {
+      document.body.classList.toggle("alternate");
+    });
+
+    /* 비밀 버튼 */
+    secretButton.addEventListener("click", () => {
+      secretButton.style.display = "none";
+      secretMessage.style.display = "block";
+    });
+
+    /* 작품 상세 팝업 */
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        modalTitle.textContent = card.dataset.title;
+        modalDescription.textContent = card.dataset.description;
+        workModal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      workModal.classList.remove("open");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+
+    workModal.addEventListener("click", (event) => {
+      if (event.target === workModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    /* 마우스를 따라다니는 점 */
+    document.addEventListener("mousemove", (event) => {
+      cursorDot.style.left = event.clientX + "px";
+      cursorDot.style.top = event.clientY + "px";
+    });
+
+    /* 클릭할 때 별이 나타나는 효과 */
+    document.addEventListener("click", (event) => {
+      const spark = document.createElement("div");
+
+      spark.className = "click-spark";
+      spark.textContent = ["★", "✦", "♥", "●"][Math.floor(Math.random() * 4)];
+      spark.style.left = event.clientX + "px";
+      spark.style.top = event.clientY + "px";
+
+      document.body.appendChild(spark);
+
+      setTimeout(() => {
+        spark.remove();
+      }, 700);
+    });
+
+    /* 현재 시간 */
+    function updateClock() {
+      const now = new Date();
+
+      clock.textContent = now.toLocaleTimeString("ko-KR", {
+        hour12: false
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* 소개 창 드래그 */
+    document.querySelectorAll(".window").forEach((windowElement) => {
+      const bar = windowElement.querySelector(".window-bar");
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let originalLeft = 0;
+      let originalTop = 0;
+
+      bar.addEventListener("pointerdown", (event) => {
+        if (window.innerWidth <= 800) {
+          return;
+        }
+
+        dragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        originalLeft = windowElement.offsetLeft;
+        originalTop = windowElement.offsetTop;
+
+        bar.setPointerCapture(event.pointerId);
+        windowElement.style.zIndex = "100";
+      });
+
+      bar.addEventListener("pointermove", (event) => {
+        if (!dragging) {
+          return;
+        }
+
+        const moveX = event.clientX - startX;
+        const moveY = event.clientY - startY;
+
+        windowElement.style.left = originalLeft + moveX + "px";
+        windowElement.style.top = originalTop + moveY + "px";
+        windowElement.style.right = "auto";
+      });
+
+      bar.addEventListener("pointerup", () => {
+        dragging = false;
+        windowElement.style.zIndex = "";
+      });
+
+      bar.addEventListener("pointercancel", () => {
+        dragging = false;
+      });
+    });
+  </script>
+</body>
+</html>
